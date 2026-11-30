@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log sets, reps and weight with a live volume counter and rest timer.">
+  <title>Workout | RepCount Web</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/workout.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="RepCount Web logo"> RepCount Web</a>
+      <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="workout.html" class="active">Workout</a></li>
+        <li><a href="library.html">Library</a></li>
+        <li><a href="overload.html">Overload</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <h1>Active workout</h1>
+    <p class="muted">Pick an exercise, add your sets, and finish when you are done. Weights are in kg.</p>
+
+    <div class="row">
+      <section class="card">
+        <h2>Log sets</h2>
+        <div class="fields">
+          <div class="field">
+            <label for="exercise">Exercise</label>
+            <select id="exercise"></select>
+          </div>
+        </div>
+        <p><button type="button" class="button" id="btn-add">+ Add set</button></p>
+
+        <div id="errors" class="error-box"></div>
+        <div id="sets"></div>
+        <p id="empty-message" class="muted">No sets yet. Choose an exercise and press &ldquo;Add set&rdquo;.</p>
+
+        <div class="buttons">
+          <button type="button" class="button" id="btn-finish">Finish workout</button>
+          <button type="button" class="button danger" id="btn-clear">Clear</button>
+        </div>
+      </section>
+
+      <div>
+        <section class="card center">
+          <h2>Total volume</h2>
+          <div class="big-number"><span id="volume">0</span> kg</div>
+          <small class="muted" id="set-count">0 sets</small>
+        </section>
+
+        <section class="card">
+          <h2>Rest timer</h2>
+          <div class="timer" id="timer">01:30</div>
+          <div class="fields">
+            <div class="field">
+              <label for="rest-length">Rest length</label>
+              <select id="rest-length">
+                <option value="30">30 seconds</option>
+                <option value="60">60 seconds</option>
+                <option value="90" selected>90 seconds</option>
+                <option value="120">2 minutes</option>
+                <option value="180">3 minutes</option>
+              </select>
+            </div>
+          </div>
+          <div class="buttons center">
+            <button type="button" class="button" id="timer-start">Start</button>
+            <button type="button" class="button secondary" id="timer-pause">Pause</button>
+            <button type="button" class="button secondary" id="timer-reset">Reset</button>
+          </div>
+          <audio id="beep" src="audio/beep.wav" preload="auto"></audio>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>RepCount Web &middot; Web Programming (1501341) &middot; University of Sharjah &middot; Fall 2026&ndash;2027</p>
+  </footer>
+</body>
+</html>

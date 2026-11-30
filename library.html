@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Searchable exercise library filtered by muscle group.">
+  <title>Library | RepCount Web</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/library.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="RepCount Web logo"> RepCount Web</a>
+      <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="workout.html">Workout</a></li>
+        <li><a href="library.html" class="active">Library</a></li>
+        <li><a href="overload.html">Overload</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <h1>Exercise library</h1>
+    <p class="muted">Search or filter by muscle group. Press &ldquo;Use in workout&rdquo; to send an exercise to the workout page.</p>
+
+    <section class="row">
+      <figure class="card">
+        <video controls preload="metadata" poster="img/chest.svg">
+          <source src="video/form-demo.webm" type="video/webm">
+          <source src="video/form-demo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Tempo demo: lower for 2 seconds, press up for 1 second.</figcaption>
+      </figure>
+      <div class="card">
+        <h2>Form basics</h2>
+        <ul>
+          <li>Warm up with lighter sets first.</li>
+          <li>Control the weight on the way down.</li>
+          <li>Keep a neutral spine on every lift.</li>
+          <li>Stop the set when your form breaks down.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Find an exercise</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="search">Search</label>
+          <input type="search" id="search" list="exercise-names" placeholder="Type e.g. squat, curl, press..." autocomplete="off">
+          <datalist id="exercise-names"></datalist>
+        </div>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" id="chip0" onclick="chooseGroup(0)">All</button>
+        <button type="button" class="chip" id="chip1" onclick="chooseGroup(1)">Chest</button>
+        <button type="button" class="chip" id="chip2" onclick="chooseGroup(2)">Back</button>
+        <button type="button" class="chip" id="chip3" onclick="chooseGroup(3)">Legs</button>
+        <button type="button" class="chip" id="chip4" onclick="chooseGroup(4)">Shoulders</button>
+        <button type="button" class="chip" id="chip5" onclick="chooseGroup(5)">Arms</button>
+        <button type="button" class="chip" id="chip6" onclick="chooseGroup(6)">Abs</button>
+      </div>
+      <p class="muted" id="result-count"></p>
+      <div class="cards" id="exercise-grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>RepCount Web &middot; Web Programming (1501341) &middot; University of Sharjah &middot; Fall 2026&ndash;2027</p>
+  </footer>
+</body>
+</html>

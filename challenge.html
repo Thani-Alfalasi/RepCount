@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Earn badges and points with the safety and recovery quiz.">
+  <title>Challenge | RepCount Web</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/challenge.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="RepCount Web logo"> RepCount Web</a>
+      <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="workout.html">Workout</a></li>
+        <li><a href="library.html">Library</a></li>
+        <li><a href="overload.html">Overload</a></li>
+        <li><a href="challenge.html" class="active">Challenge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <h1>Challenges &amp; achievements</h1>
+    <p>Total points: <span class="points" id="points">0</span></p>
+
+    <section>
+      <h2>Badges</h2>
+      <div class="cards" id="badge-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>Safety &amp; recovery quiz</h2>
+      <p class="muted">Earn 10 points for every correct answer. You only get points for beating your best score.</p>
+      <form id="quiz-form" onsubmit="quizSubmit(); return false;">
+        <p class="muted" id="quiz-progress"></p>
+        <div class="quiz-question" id="quiz-question"></div>
+        <div id="quiz-options"></div>
+        <div id="quiz-error" class="error-box"></div>
+        <p id="quiz-feedback"></p>
+        <button type="submit" class="button" id="quiz-button">Check answer</button>
+      </form>
+      <div id="quiz-final" style="display: none">
+        <h3>Quiz finished!</h3>
+        <p id="quiz-summary"></p>
+        <button type="button" class="button" id="quiz-retry">Try again</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>RepCount Web &middot; Web Programming (1501341) &middot; University of Sharjah &middot; Fall 2026&ndash;2027</p>
+  </footer>
+</body>
+</html>

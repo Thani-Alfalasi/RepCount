@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="1RM calculator and progressive overload suggestions.">
+  <title>Overload | RepCount Web</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/overload.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="RepCount Web logo"> RepCount Web</a>
+      <nav>
+        <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="workout.html">Workout</a></li>
+        <li><a href="library.html">Library</a></li>
+        <li><a href="overload.html" class="active">Overload</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <h1>Progressive overload</h1>
+    <p class="muted">Estimate your one-rep max and find out what to lift next session.</p>
+
+    <div class="row">
+      <section class="card">
+        <h2>1RM calculator</h2>
+        <form onsubmit="calculateRM(); return false;">
+          <div id="rm-errors" class="error-box"></div>
+          <div class="fields">
+            <div class="field">
+              <label for="rm-weight">Weight lifted (kg)</label>
+              <input type="number" id="rm-weight" min="0.5" max="1000" step="0.5" placeholder="e.g. 80">
+            </div>
+            <div class="field">
+              <label for="rm-reps">Reps done (1&ndash;20)</label>
+              <input type="number" id="rm-reps" min="1" max="20" step="1" placeholder="e.g. 8">
+            </div>
+          </div>
+          <button type="submit" class="button">Calculate</button>
+        </form>
+
+        <div id="rm-result" style="display: none">
+          <h3 style="margin-top: 18px">Estimated 1RM</h3>
+          <table>
+            <thead><tr><th>Formula</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>Epley: w &times; (1 + reps &divide; 30)</td><td><span id="res-epley"></span> kg</td></tr>
+              <tr><td>Brzycki: w &times; 36 &divide; (37 &minus; reps)</td><td><span id="res-brzycki"></span> kg</td></tr>
+              <tr><td><strong>Average</strong></td><td><strong><span id="res-average"></span> kg</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Training percentages</h2>
+        <p class="muted" id="percent-hint">Calculate your 1RM to see suggested working weights.</p>
+        <table id="percent-table" style="display: none">
+          <thead><tr><th>% of 1RM</th><th>Weight</th><th>Typical reps</th></tr></thead>
+          <tbody id="percent-rows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Next session suggestion</h2>
+      <p class="muted">Double progression: first add reps, then add weight once you hit the top of your rep range.</p>
+      <form onsubmit="suggestNext(); return false;">
+        <div id="next-errors" class="error-box"></div>
+        <div class="fields">
+          <div class="field"><label for="next-weight">Current weight (kg)</label><input type="number" id="next-weight" min="0" max="1000" step="0.5"></div>
+          <div class="field"><label for="next-low">Rep range: low</label><input type="number" id="next-low" min="1" step="1" value="8"></div>
+          <div class="field"><label for="next-high">Rep range: high</label><input type="number" id="next-high" min="2" step="1" value="12"></div>
+          <div class="field"><label for="next-done">Reps you managed (worst set)</label><input type="number" id="next-done" min="0" step="1"></div>
+        </div>
+        <button type="submit" class="button">Get suggestion</button>
+      </form>
+      <p id="next-result" class="good" style="margin-top: 14px"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>RepCount Web &middot; Web Programming (1501341) &middot; University of Sharjah &middot; Fall 2026&ndash;2027</p>
+  </footer>
+</body>
+</html>

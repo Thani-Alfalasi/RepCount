@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RepCount Web - a simple workout and progressive overload tracker.">
+  <title>Home | RepCount Web</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html"><img src="img/logo.png" alt="RepCount Web logo"> RepCount Web</a>
+      <nav>
+        <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="workout.html">Workout</a></li>
+        <li><a href="library.html">Library</a></li>
+        <li><a href="overload.html">Overload</a></li>
+        <li><a href="challenge.html">Challenge</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message"></div>
+
+    <section class="hero">
+      <img src="img/logo.png" alt="Dumbbell icon">
+      <div>
+        <h1>Track every rep. Beat every record.</h1>
+        <p>Log your workouts, estimate your one-rep max, and unlock badges as you get stronger. Everything is saved in your browser.</p>
+        <a class="button" href="workout.html">Start workout</a>
+        <a class="button secondary" href="library.html">Browse exercises</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your progress</h2>
+      <div class="stats">
+        <div class="card stat"><div class="value" id="stat-workouts">0</div><div class="label">Workouts</div></div>
+        <div class="card stat"><div class="value" id="stat-streak">0</div><div class="label">Day streak</div></div>
+        <div class="card stat"><div class="value" id="stat-volume">0</div><div class="label">Total volume (kg)</div></div>
+        <div class="card stat"><div class="value" id="stat-points">0</div><div class="label">Points</div></div>
+      </div>
+    </section>
+
+    <section class="row">
+      <div class="card">
+        <h2>Workout goal</h2>
+        <p id="goal-text">0 of 5 workouts</p>
+        <div class="bar"><div class="bar-fill" id="goal-bar"></div></div>
+      </div>
+      <div class="card">
+        <h2>Recent workouts</h2>
+        <ul class="recent-list" id="recent-list"></ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Demo data</h2>
+      <p class="muted">Want to see the dashboard and badges filled in? Load sample workouts, or clear everything and start fresh.</p>
+      <div class="buttons">
+        <button type="button" class="button secondary" id="btn-sample">Load sample data</button>
+        <button type="button" class="button danger" id="btn-reset">Reset all data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>RepCount Web &middot; Web Programming (1501341) &middot; University of Sharjah &middot; Fall 2026&ndash;2027</p>
+  </footer>
+</body>
+</html>
